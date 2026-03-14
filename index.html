@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Pilot – Your AI Natural Health Companion</title>
+    <meta name="description" content="Health Pilot uses AI to help you discover natural remedies, personalized wellness plans, and holistic health guidance tailored to you.">
+    <meta property="og:title" content="Health Pilot – AI Natural Health Companion">
+    <meta property="og:description" content="Get personalized natural health guidance powered by AI. Download Health Pilot today.">
+    <meta property="og:url" content="https://healthpilot.online">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green-dark: #1a3d1f;
+            --green-mid: #2f5233;
+            --green-light: #4a7c59;
+            --green-pale: #e1eee3;
+            --teal: #0d7377;
+            --gold: #c9a84c;
+            --white: #ffffff;
+            --off-white: #fafdf8;
+            --gray-100: #f4f4f4;
+            --gray-600: #555;
+            --gray-700: #333;
+            --radius: 16px;
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+            --shadow-card: 0 8px 32px rgba(47,82,51,0.1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--gray-700);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--green-mid), var(--teal));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            transition: color 0.3s;
+        }
+        nav.scrolled .nav-logo-text { color: var(--green-dark); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav.scrolled .nav-links a { color: var(--gray-600); }
+        .nav-links a:hover { color: var(--white); }
+        nav.scrolled .nav-links a:hover { color: var(--green-mid); }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--green-mid), var(--teal)) !important;
+            color: white !important;
+            padding: 0.55rem 1.4rem !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+        .nav-cta:hover { transform: translateY(-1px) !important; box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important; }
+        .nav-hamburger { display: none; cursor: pointer; background: none; border: none; padding: 0.5rem; }
+        .nav-hamburger span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; transition: all 0.3s; }
+        nav.scrolled .nav-hamburger span { background: var(--green-dark); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a1f0c 0%, #1a3d1f 30%, #0d4a45 65%, #0a2d2f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 1.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(13,115,119,0.35) 0%, transparent 70%),
+                        radial-gradient(circle at 20% 80%, rgba(74,124,89,0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 40%);
+        }
+        .hero-particles {
+            position: absolute; inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 760px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        .hero-badge-dot {
+            width: 7px; height: 7px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.4); }
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .hero h1 .accent {
+            background: linear-gradient(135deg, #86efac, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto; margin-right: auto;
+        }
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .btn-primary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary-hero:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(34,197,94,0.5); }
+        .btn-secondary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary-hero:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.55);
+            margin-top: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+        /* ===== SECTION SHARED ===== */
+        section { padding: 6rem 1.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-block;
+            background: var(--green-pale);
+            color: var(--green-mid);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--green-dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+        .text-center { text-align: center; }
+        .text-center .section-subtitle { margin: 0 auto; }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works { background: white; }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .step-card {
+            background: var(--off-white);
+            border: 1px solid var(--green-pale);
+            border-radius: var(--radius);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+        .step-num {
+            position: absolute;
+            top: -1px; right: 1.5rem;
+            background: linear-gradient(135deg, var(--green-mid), var(--teal));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0 0 8px 8px;
+        }
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+        }
+        .step-card p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.6; }
+
+        /* ===== FEATURES ===== */
+        .features-section { background: var(--off-white); }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--green-pale);
+            display: flex;
+            gap: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+        .feature-icon-wrap {
+            width: 50px; height: 50px; min-width: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--green-pale), #c8ead0);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .feature-card h3 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.4rem; }
+        .feature-card p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.6; }
+
+        /* ===== PHONE MOCKUP SECTION ===== */
+        .app-preview {
+            background: linear-gradient(135deg, var(--green-dark) 0%, #0d3a3c 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        .app-preview::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(13,115,119,0.4) 0%, transparent 60%);
+        }
+        .app-preview-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .app-preview-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+        .app-preview-text .section-label { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); }
+        .app-preview-text .section-title { color: white; }
+        .app-preview-text .section-subtitle { color: rgba(255,255,255,0.65); }
+        .app-features-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .app-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .app-feature-item span.check {
+            width: 22px; height: 22px; min-width: 22px;
+            background: rgba(74,222,128,0.2);
+            border: 1px solid rgba(74,222,128,0.5);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem;
+            color: #4ade80;
+        }
+        .phone-mockup {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .phone {
+            width: 220px;
+            background: #111;
+            border-radius: 36px;
+            padding: 12px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+            transform: perspective(1000px) rotateY(-8deg) rotateX(3deg);
+            transition: transform 0.5s ease;
+        }
+        .phone:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+        .phone-screen {
+            background: #fafdf8;
+            border-radius: 26px;
+            overflow: hidden;
+            height: 420px;
+        }
+        .phone-screen-header {
+            background: linear-gradient(135deg, var(--green-mid), var(--teal));
+            padding: 1rem;
+            text-align: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .phone-chat { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .chat-bubble {
+            padding: 0.6rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            line-height: 1.4;
+            max-width: 85%;
+        }
+        .chat-bubble.ai {
+            background: white;
+            border: 1px solid var(--green-pale);
+            color: var(--gray-700);
+            align-self: flex-start;
+            border-radius: 2px 12px 12px 12px;
+        }
+        .chat-bubble.user {
+            background: var(--green-mid);
+            color: white;
+            align-self: flex-end;
+            border-radius: 12px 2px 12px 12px;
+        }
+        .typing-dots { display: flex; gap: 3px; padding: 0.5rem 0.75rem; background: white; border-radius: 2px 12px 12px 12px; width: fit-content; border: 1px solid var(--green-pale); }
+        .typing-dots span { width: 5px; height: 5px; background: var(--green-light); border-radius: 50%; animation: typing 1.2s infinite; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%,80%,100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: white; }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+        .testimonial-card {
+            background: var(--off-white);
+            border: 1px solid var(--green-pale);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            transition: transform 0.3s;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); }
+        .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 1rem; }
+        .testimonial-card blockquote { font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+        .author-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-mid), var(--teal));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 0.9rem;
+        }
+        .author-info strong { display: block; font-size: 0.88rem; color: var(--green-dark); font-weight: 700; }
+        .author-info span { font-size: 0.78rem; color: var(--gray-600); }
+
+        /* ===== DISCLAIMER ===== */
+        .disclaimer-section { background: #fff8e6; border-top: 1px solid #f0e0a0; border-bottom: 1px solid #f0e0a0; padding: 2.5rem 1.5rem; }
+        .disclaimer-inner {
+            max-width: 900px; margin: 0 auto;
+            display: flex; gap: 1.5rem; align-items: flex-start;
+        }
+        .disclaimer-icon { font-size: 2rem; flex-shrink: 0; }
+        .disclaimer-inner h3 { font-size: 0.9rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem; }
+        .disclaimer-inner p { font-size: 0.82rem; color: #78350f; line-height: 1.7; }
+
+        /* ===== DOWNLOAD CTA ===== */
+        .download-section {
+            background: linear-gradient(135deg, var(--green-dark), #0d3a3c);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .download-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(13,115,119,0.5) 0%, transparent 60%);
+        }
+        .download-section .container { position: relative; z-index: 1; }
+        .download-section .section-label { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); }
+        .download-section .section-title { color: white; margin-bottom: 1rem; }
+        .download-section .section-subtitle { color: rgba(255,255,255,0.65); margin: 0 auto 3rem; }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            color: var(--green-dark);
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .download-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .download-btn-icon { font-size: 2rem; }
+        .download-btn-text small { display: block; font-weight: 400; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.15rem; color: var(--gray-600); }
+        .download-btn-text strong { font-size: 1.05rem; }
+        .download-coming-soon {
+            margin-top: 2rem;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0a1a0d;
+            color: rgba(255,255,255,0.55);
+            padding: 3rem 1.5rem 2rem;
+        }
+        .footer-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-brand .nav-logo-text { color: white; font-size: 1.3rem; }
+        .footer-brand p { font-size: 0.82rem; margin-top: 0.75rem; line-height: 1.6; max-width: 280px; }
+        .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+        .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: #4ade80; }
+        .footer-bottom {
+            max-width: 1100px; margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+            font-size: 0.78rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                background: rgba(26,61,31,0.98);
+                backdrop-filter: blur(20px);
+                padding: 5rem 2rem 2rem;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open a { font-size: 1.1rem; color: white !important; }
+            footer .footer-inner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">🌿</div>
+            <span class="nav-logo-text">Health Pilot</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="#download" class="nav-cta">Get the App</a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                AI-Powered Natural Health
+            </div>
+            <h1>
+                Your Personal<br>
+                <span class="accent">Natural Health</span><br>
+                Companion
+            </h1>
+            <p>
+                Health Pilot uses advanced AI to understand your unique health profile and guide you toward personalized natural remedies, holistic wellness plans, and lasting lifestyle changes.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#download" class="btn-primary-hero">
+                    <span>📱</span> Download Free
+                </a>
+                <a href="#how-it-works" class="btn-secondary-hero">
+                    <span>▶</span> How It Works
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">10K+</div>
+                    <div class="hero-stat-label">Users Helped</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">500+</div>
+                    <div class="hero-stat-label">Natural Remedies</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">4.8★</div>
+                    <div class="hero-stat-label">App Rating</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="text-center fade-in">
+                <span class="section-label">Simple Process</span>
+                <h2 class="section-title">Your Health Journey in 4 Steps</h2>
+                <p class="section-subtitle">From first conversation to a personalized natural wellness plan — it's remarkably simple.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card fade-in">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">👤</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Register with your name and basic info. Your personal health journey begins with a clean slate, fully private and secure.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Chat With Your AI</h3>
+                    <p>Describe your symptoms, goals, and lifestyle to our empathetic AI health companion. No judgment, just attentive guidance.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">🔬</div>
+                    <h3>Get Your Assessment</h3>
+                    <p>The AI analyzes your profile against thousands of natural remedies and builds a comprehensive, personalized health plan.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-num">04</div>
+                    <div class="step-icon">🌱</div>
+                    <h3>Follow Your Plan</h3>
+                    <p>Receive your 7-day and 30-day personalized action plans with natural product recommendations matched to your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="text-center fade-in">
+                <span class="section-label">Everything You Need</span>
+                <h2 class="section-title">Holistic Wellness, Intelligently Guided</h2>
+                <p class="section-subtitle">Powerful features designed to make natural health accessible, personalized, and effective.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">🤖</div>
+                    <div>
+                        <h3>AI Health Conversations</h3>
+                        <p>Chat naturally with an AI that truly understands your symptoms and health history, asking the right follow-up questions.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">📊</div>
+                    <div>
+                        <h3>Deep Profile Analysis</h3>
+                        <p>AI builds a comprehensive health profile from your conversations including goals, past conditions, and lifestyle habits.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">📅</div>
+                    <div>
+                        <h3>7-Day & 30-Day Plans</h3>
+                        <p>Receive structured, actionable wellness plans with daily tasks tailored to your unique health goals and timeline.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">🌿</div>
+                    <div>
+                        <h3>Natural Product Matches</h3>
+                        <p>Discover the best natural products and remedies specifically matched to your health profile and wellness goals.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">📜</div>
+                    <div>
+                        <h3>Complete Chat History</h3>
+                        <p>All your health conversations are saved securely. Resume any session or start fresh whenever you need guidance.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">🔒</div>
+                    <div>
+                        <h3>Privacy First</h3>
+                        <p>Your health data stays private. Delete your history at any time from within the app. Full control, always.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">🚨</div>
+                    <div>
+                        <h3>Emergency Safeguards</h3>
+                        <p>When serious conditions are detected, the app immediately directs you to professional medical care — your safety comes first.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">🔥</div>
+                    <div>
+                        <h3>Daily Streak Tracker</h3>
+                        <p>Stay motivated with a streak counter that tracks your natural health journey day by day, celebrating your consistency.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon-wrap">📱</div>
+                    <div>
+                        <h3>Native Android App</h3>
+                        <p>Smooth, fast Android app experience. Works offline for your saved plans and delivers a native feel throughout.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP PREVIEW -->
+    <section class="app-preview">
+        <div class="container">
+            <div class="app-preview-inner">
+                <div class="app-preview-text fade-in">
+                    <span class="section-label">See It In Action</span>
+                    <h2 class="section-title">A Conversation That Actually Understands You</h2>
+                    <p class="section-subtitle">Unlike generic health apps, Health Pilot listens, asks clever follow-ups, and builds a real picture of your wellness needs before making a recommendation.</p>
+                    <div class="app-features-list">
+                        <div class="app-feature-item"><span class="check">✓</span> Human-like typing animation for natural conversations</div>
+                        <div class="app-feature-item"><span class="check">✓</span> Quick-reply options when you're not sure what to say</div>
+                        <div class="app-feature-item"><span class="check">✓</span> Real-time analysis of thousands of natural remedies</div>
+                        <div class="app-feature-item"><span class="check">✓</span> Personalized product recommendations after assessment</div>
+                    </div>
+                </div>
+                <div class="phone-mockup fade-in">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="phone-screen-header">🌿 Health Pilot AI</div>
+                            <div class="phone-chat" id="phoneChat">
+                                <div class="chat-bubble ai">Hello! I'm here to help you find natural solutions. What's been bothering you lately?</div>
+                                <div class="chat-bubble user">I've been having trouble sleeping and feel anxious</div>
+                                <div class="chat-bubble ai">I understand — that combination is really draining. How long have you been experiencing this, and do you notice any patterns?</div>
+                                <div class="chat-bubble user">About 3 weeks, mostly at night</div>
+                                <div class="typing-dots"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center fade-in">
+                <span class="section-label">User Reviews</span>
+                <h2 class="section-title">Real People, Real Results</h2>
+                <p class="section-subtitle">Thousands of users have found natural health guidance with Health Pilot.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"The AI actually understood my sleep issues and gave me a detailed 30-day plan with natural supplements. I've been sleeping better for 2 weeks now!"</blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <strong>Priya S.</strong>
+                            <span>Mumbai, India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"I was skeptical at first but the health assessment was incredibly thorough. It recommended Ashwagandha for my stress and it's been a game changer!"</blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <strong>Rahul M.</strong>
+                            <span>Delhi, India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★☆</div>
+                    <blockquote>"The privacy features and the ability to delete my chat history made me feel safe sharing my health info. Great app with a professional feel."</blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <strong>Anita K.</strong>
+                            <span>Bangalore, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer-section">
+        <div class="disclaimer-inner">
+            <div class="disclaimer-icon">⚠️</div>
+            <div>
+                <h3>Medical Disclaimer</h3>
+                <p>Health Pilot is designed for informational and educational purposes only and is <strong>not a substitute for professional medical advice, diagnosis, or treatment.</strong> Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay seeking it because of something you have read on this application.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="download-section" id="download">
+        <div class="container">
+            <div class="fade-in">
+                <span class="section-label">Available Now</span>
+                <h2 class="section-title">Start Your Natural Health Journey Today</h2>
+                <p class="section-subtitle">Download Health Pilot for free and get your first AI-powered health assessment in minutes.</p>
+                <a href="#" class="download-btn" id="playStoreBtn">
+                    <div class="download-btn-icon">🤖</div>
+                    <div class="download-btn-text">
+                        <small>Get it on</small>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+                <div class="download-coming-soon">iOS version coming soon</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <div class="nav-logo-icon">🌿</div>
+                    <span class="nav-logo-text">Health Pilot</span>
+                </a>
+                <p>AI-powered natural health companion helping you discover personalized holistic wellness solutions.</p>
+            </div>
+            <div>
+                <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;color:rgba(255,255,255,0.3)">Navigation</p>
+                <div class="footer-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#features">Features</a>
+                    <a href="#testimonials">Reviews</a>
+                    <a href="#download">Download</a>
+                </div>
+            </div>
+            <div>
+                <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;color:rgba(255,255,255,0.3)">Legal</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Health Pilot. All rights reserved.</span>
+            <span>healthpilot.online</span>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Floating particles
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 1;
+            p.style.cssText = `
+                width: ${size}px; height: ${size}px;
+                left: ${Math.random() * 100}%;
+                animation-duration: ${Math.random() * 15 + 10}s;
+                animation-delay: ${Math.random() * 10}s;
+                opacity: ${Math.random() * 0.6 + 0.2};
+            `;
+            particleContainer.appendChild(p);
+        }
+
+        // Intersection observer for fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Animated chat in phone
+        const chatMessages = [
+            { role: 'ai', text: 'Based on your pattern, this looks like stress-induced insomnia. Let me build your personalized natural remedy plan...' },
+            { role: 'ai', text: '✅ Plan ready! I recommend Ashwagandha, Magnesium Glycinate, and a 7-day sleep hygiene routine tailored for you.' }
+        ];
+        let msgIdx = 0;
+        function addChatMessage() {
+            if (msgIdx >= chatMessages.length) return;
+            const phoneChat = document.getElementById('phoneChat');
+            const dots = phoneChat.querySelector('.typing-dots');
+            if (dots) dots.remove();
+            const msg = chatMessages[msgIdx++];
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${msg.role}`;
+            bubble.textContent = msg.text;
+            bubble.style.opacity = '0';
+            bubble.style.transform = 'translateY(8px)';
+            bubble.style.transition = 'all 0.4s ease';
+            phoneChat.appendChild(bubble);
+            setTimeout(() => { bubble.style.opacity = '1'; bubble.style.transform = 'translateY(0)'; }, 50);
+            if (msgIdx < chatMessages.length) {
+                const newDots = document.createElement('div');
+                newDots.className = 'typing-dots';
+                newDots.innerHTML = '<span></span><span></span><span></span>';
+                phoneChat.appendChild(newDots);
+                setTimeout(addChatMessage, 3500);
+            }
+        }
+        setTimeout(addChatMessage, 2500);
+    </script>
+</body>
+</html>
